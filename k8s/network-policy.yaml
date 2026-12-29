@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dvwa-to-db-only
+  namespace: dvwa
+spec:
+  podSelector:
+    matchLabels:
+      app: dvwa-db
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: dvwa
+      ports:
+        - protocol: TCP
+          port: 3306
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restrict-dvwa-egress
+  namespace: dvwa
+spec:
+  podSelector:
+    matchLabels:
+      app: dvwa
+  policyTypes:
+    - Egress
+  egress:
+    # Allow DNS resolution via CoreDNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow connection to MariaDB only
+    - to:
+        - podSelector:
+            matchLabels:
+              app: dvwa-db
+      ports:
+        - protocol: TCP
+          port: 3306

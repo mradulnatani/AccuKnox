@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dvwa-config
+  namespace: dvwa
+data:
+  MYSQL_HOSTNAME: "dvwa-db"
+  MYSQL_DATABASE: "dvwa"
+  MYSQL_USERNAME: "dvwa"
+  SECURITY_LEVEL: "low"
+  PHP_DISPLAY_ERRORS: "1"
+  PHPIDS_ENABLED: "disabled"
+  PHPIDS_VERBOSE: "false"

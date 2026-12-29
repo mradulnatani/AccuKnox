@@ -1,17 +1,13 @@
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
+name: dvwa-lab
 nodes:
-- role: control-plane
-  image: kindest/node:v1.31.2
-- role: worker
-  image: kindest/node:v1.31.2
-- role: worker
-  image: kindest/node:v1.31.2
-- role: worker
-  image: kindest/node:v1.31.2
-- role: worker
-  image: kindest/node:v1.31.2
-  extraPortMappings:
-  - containerPort: 80
-    hostPort: 80
-    protocol: TCP
+  - role: control-plane
+    image: kindest/node:v1.31.2
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8000
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.31.2
